@@ -1,0 +1,53 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+    margin:0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font);
+    font-size: var(--text-md);
+    line-height: 1.4;
+}
+
+h1,h2,h3, p {
+    margin:0;
+}
+
+h1,h2,h3 {
+font-weight: var(--weight-medium);
+letter-spacing: -0.02em;
+line-height: 1.2;
+}
+
+h1{
+    font-size: var(--text-xl)
+}
+
+h2 {
+    font-size: var(--text-lg)
+}
+
+button, input, select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/*  for keyboard users, not on every mouse click */
+:focus-visible {
+    outline: 3px solid var(--color-focus)
+}
+
+@media (prefers-reduces-motion: reduce){
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
