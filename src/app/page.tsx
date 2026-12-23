@@ -1,4 +1,5 @@
 import RecipeCard from "@/components/receipe-card";
+import RecipeList from "@/components/recipe-list";
 import { Button } from "@/components/shared/Button";
 import  recipes  from "@/data/recipes.json";
 
@@ -13,6 +14,7 @@ export default function Home() {
       <div className="grid gap-6 lg:grid-cols-[290px_1fr_330px]">
         <section>
         <h2 className="mb-3">{recipes.length}</h2>
+        <RecipeList recipes={recipes}/>
         <ul className="grid gap-2">{
           recipes.map((recipe) => (
             <RecipeCard key={recipe.id} recipe={recipe} />
