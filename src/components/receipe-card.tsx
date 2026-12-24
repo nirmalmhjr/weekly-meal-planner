@@ -2,6 +2,7 @@ import { formatTime } from "@/lib/format-time";
 import type { Recipe } from "@/types/recipe";
 import { LetterTile } from "./letter-tile";
 import { Button } from "./shared/Button";
+import { RecipePhoto } from "./recipe-photo";
 
 interface RecipeCardProps {
 	recipe: Recipe;
@@ -28,7 +29,7 @@ export default function RecipeCard({
 			}}
 			onDragEnd={onDragEnd}
 		>
-			<LetterTile title={recipe.title} />
+			<RecipePhoto recipe={recipe} />
 			<div className="min-w-0 flex-1">
 				<h3 className="line-clamp-2 font-medium" title={recipe.title}>
 					{recipe.title}

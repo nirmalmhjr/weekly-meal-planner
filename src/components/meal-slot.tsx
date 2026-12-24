@@ -2,6 +2,7 @@ import { cva } from "class-variance-authority";
 import { useState } from "react";
 import type { Recipe } from "@/types/recipe";
 import { LetterTile } from "./letter-tile";
+import { RecipePhoto } from "./recipe-photo";
 
 const slotStyles = cva(
 	"flex min-h-20 w-full min-w-0 items-center gap-2 rounded-card border p-2 text-left text-sm",
@@ -80,7 +81,7 @@ export function MealSlot({
 		>
 			{recipe ? (
 				<>
-					<LetterTile title={recipe.title} />
+					<RecipePhoto recipe={recipe} />
 					<span className="min-w-0">
 						<span className="block text-text-muted first-letter:uppercase">
 							{recipe.title}

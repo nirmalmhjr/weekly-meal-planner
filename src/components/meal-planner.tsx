@@ -9,6 +9,7 @@ import { ShoppingList } from "@/components/shopping-list";
 import { WeekGrid } from "@/components/week-grid";
 import { clearSlot, type Plan, placeRecipe } from "@/lib/plan";
 import type { Recipe } from "@/types/recipe";
+import Link from "next/link";
 
 // The recipe waiting to be put in a slot. When moving, `from` is its old slot.
 type Picked = { recipe: Recipe; from: string | null };
@@ -126,7 +127,7 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 	}
 
 	return (
-		<main className="mx-auto max-w-[1560px] p-4 lg:p-7">
+		<main className="mx-auto w-full max-w-7xl p-4 lg:p-7">
 			<header className="mb-6 flex flex-wrap items-center justify-between gap-3">
 				<h1>Plan your meals this week</h1>
 				<div className="flex gap-2">
