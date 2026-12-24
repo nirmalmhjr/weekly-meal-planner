@@ -84,8 +84,8 @@ Then open http://localhost:3000.
 
 ## Use of AI
 
-I used AI to help with the design, to guide me through the code, and to test and review my work. I built the project step by step and can explain and change every part of it.
+I used Claude to help with the design, to guide me through the code, and to test and review my work. I built the project step by step and can explain and change every part of it.
 
 ## Photos
 
-The photos are from Flickr, used under CC BY 2.0. The photographers are named on the credits page, which is linked at the bottom of the app.
+The photos are from Flickr.
