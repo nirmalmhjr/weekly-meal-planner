@@ -25,6 +25,12 @@ Then open http://localhost:3000.
 - Keep the plan, your recipes and the ticked items when you refresh the page.
 - Show clear loading, empty and error screens.
 
+## How to see the loading, error and empty states
+
+- **Loading:** in Chrome DevTools, set the Network tab to 3G and refresh.
+- **Error:** in the Network tab, block the `/api/recipes` request and refresh. Unblock it and press "Try again" to recover.
+- **Empty:** search for "zzz", or open the app before you plan any meals.
+
 ## Built with
 
 - Next.js, React and TypeScript.
