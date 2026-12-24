@@ -1,32 +1,32 @@
 @theme {
-  /* Brand colours */
-  --color-primary: #161816; 
-  --color-on-primary: #ffffff;
-  --color-secondary: #e6f2ae;
-  --color-secondary-line: #7e9440;
-  --color-accent: #fce9cc; 
-  --color-on-accent: #6b4a14;
+	/* Brand colours */
+	--color-primary: #161816;
+	--color-on-primary: #ffffff;
+	--color-secondary: #e6f2ae;
+	--color-secondary-line: #7e9440;
+	--color-accent: #fce9cc;
+	--color-on-accent: #6b4a14;
 
-  /* Other colours */
-  --color-background: #f1f4f5;
-  --color-card: #ffffff;
-  --color-text: #14241c;
-  --color-text-muted: #5c6963;
-  --color-border: #c9d1ce;
-  --color-border-input: #87948e;
-  --color-error: #b3261e;
+	/* Other colours */
+	--color-background: #f1f4f5;
+	--color-card: #ffffff;
+	--color-text: #14241c;
+	--color-text-muted: #5c6963;
+	--color-border: #c9d1ce;
+	--color-border-input: #87948e;
+	--color-error: #b3261e;
 
-  /* Type */
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
-  --text-sm: 0.875rem; /* 14px */
-  --text-md: 1rem; /* 16px */
-  --text-lg: 1.25rem; /* 20px */
-  --text-xl: 2rem; /* 32px */
-  --weight-medium: 500;
+	/* Type */
+	--font-sans: var(--font-dm-sans), system-ui, sans-serif;
+	--text-sm: 0.875rem; /* 14px */
+	--text-md: 1rem; /* 16px */
+	--text-lg: 1.25rem; /* 20px */
+	--text-xl: 2rem; /* 32px */
+	--weight-medium: 500;
 
-  /* Shape */
-  --radius-photo: 14px;
-  --radius-card: 20px;
-  --radius-panel: 28px;
-  --radius-pill: 999px;
+	/* Shape */
+	--radius-photo: 14px;
+	--radius-card: 20px;
+	--radius-panel: 28px;
+	--radius-pill: 999px;
 }
