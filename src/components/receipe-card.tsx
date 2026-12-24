@@ -7,12 +7,26 @@ interface RecipeCardProps {
 	recipe: Recipe;
 	picked: boolean;
 	onAdd: () => void;
+	onDragStart: () => void;
+	onDragEnd: () => void;
 }
 
-export default function RecipeCard({ recipe, picked, onAdd }: RecipeCardProps) {
+export default function RecipeCard({
+	recipe,
+	picked,
+	onAdd,
+	onDragStart,
+	onDragEnd,
+}: RecipeCardProps) {
 	return (
 		<li
 			className={`flex items-center gap-3 rounded-card  p-2 ${picked ? "bg-primary" : "bg-card"}`}
+			draggable
+			onDragStart={(e) => {
+				e.dataTransfer.setData("text/plain", recipe.title);
+				onDragStart();
+			}}
+			onDragEnd={onDragEnd}
 		>
 			<LetterTile title={recipe.title} />
 			<div className="min-w-0 flex-1">

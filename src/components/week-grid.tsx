@@ -7,6 +7,8 @@ type WeekGridProps = {
 	activeSlot: string | null;
 	choosing: "add" | "move" | null;
 	onSlotClick: (slot: string) => void;
+	onDragStart: (slot: string) => void;
+	onDragEnd: () => void;
 };
 
 export function WeekGrid({
@@ -14,6 +16,8 @@ export function WeekGrid({
 	activeSlot,
 	choosing,
 	onSlotClick,
+	onDragStart,
+	onDragEnd,
 }: WeekGridProps) {
 	return (
 		<div className="grid gap-4 sm:gap-2">
@@ -39,6 +43,8 @@ export function WeekGrid({
 									active={slot === activeSlot}
 									choosing={choosing}
 									onClick={() => onSlotClick(slot)}
+									onDragStart={() => onDragStart(slot)}
+									onDragEnd={onDragEnd}
 								/>
 							);
 						})}

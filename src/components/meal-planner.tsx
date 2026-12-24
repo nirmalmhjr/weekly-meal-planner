@@ -112,6 +112,12 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 		goTo("week-heading");
 	}
 
+	// Dragging picks the recipe, the same as pressing + or Move
+	function dragSlot(slot: string) {
+		const recipe = recipeIn(slot);
+		if (recipe) setPicked({ recipe, from: slot });
+	}
+
 	let heading = "Your week";
 	let hint = message || `${plannedCount} of 21 meals planned`;
 	if (picked) {
@@ -141,6 +147,8 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 					slotToFill={slotToFill}
 					pickedId={picked && !picked.from ? picked.recipe.id : null}
 					onAdd={addRecipe}
+					onDragStart={(recipe) => setPicked({ recipe, from: null })}
+					onDragEnd={cancel}
 				/>
 
 				<section aria-labelledby="week-heading" className="min-w-0">
@@ -163,6 +171,8 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 						activeSlot={activeSlot}
 						choosing={picked ? (picked.from ? "move" : "add") : null}
 						onSlotClick={clickSlot}
+						onDragStart={dragSlot}
+						onDragEnd={cancel}
 					/>
 				</section>
 

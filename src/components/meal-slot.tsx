@@ -1,4 +1,5 @@
 import { cva } from "class-variance-authority";
+import { useState } from "react";
 import type { Recipe } from "@/types/recipe";
 import { LetterTile } from "./letter-tile";
 
@@ -23,6 +24,8 @@ interface MealSlotProps {
 	active: boolean;
 	choosing: "add" | "move" | null;
 	onClick: () => void;
+	onDragStart: () => void;
+	onDragEnd: () => void;
 }
 
 export function MealSlot({
@@ -32,14 +35,18 @@ export function MealSlot({
 	active,
 	choosing,
 	onClick,
+	onDragStart,
+	onDragEnd,
 }: MealSlotProps) {
-	const look = active
-		? "active"
-		: choosing
-			? "choosing"
-			: recipe
-				? "full"
-				: "empty";
+	const [draggedOver, setDraggedOver] = useState(false);
+	const look =
+		active || draggedOver
+			? "active"
+			: choosing
+				? "choosing"
+				: recipe
+					? "full"
+					: "empty";
 
 	//what a click does to a full slot while choosing
 	let action = "";
@@ -53,6 +60,23 @@ export function MealSlot({
 			type="button"
 			aria-pressed={active}
 			aria-label={`${slot}, ${recipe ? `${action} ${recipe.title}` : "empty"}`}
+			draggable={!!recipe}
+			onDragStart={(event) => {
+				event.dataTransfer.setData("text/plain", slot); // some browsers need this to start a drag
+				onDragStart();
+			}}
+			onDragEnd={onDragEnd}
+			onDragOver={(event) => {
+				if (!choosing) return;
+				event.preventDefault(); // the browser blocks drops unless we do this
+				setDraggedOver(true);
+			}}
+			onDragLeave={() => setDraggedOver(false)}
+			onDrop={(event) => {
+				event.preventDefault();
+				setDraggedOver(false);
+				onClick(); // dropping does the same as clicking the slot
+			}}
 		>
 			{recipe ? (
 				<>

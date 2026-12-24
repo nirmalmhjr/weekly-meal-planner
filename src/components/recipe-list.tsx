@@ -29,6 +29,8 @@ interface RecipeListProps {
 	slotToFill: string | null;
 	pickedId: string | null;
 	onAdd: (recipe: Recipe) => void;
+	onDragStart: (recipe: Recipe) => void;
+	onDragEnd: () => void;
 }
 
 export function RecipeList({
@@ -36,6 +38,8 @@ export function RecipeList({
 	slotToFill,
 	pickedId,
 	onAdd,
+	onDragStart,
+	onDragEnd,
 }: RecipeListProps) {
 	const [query, setQuery] = useState<string>("");
 	const [diets, setDiets] = useState<string[]>([]);
@@ -126,18 +130,16 @@ export function RecipeList({
 				</select>
 			</div>
 
-			{found.length > 0 ? (
-				<ul className="grid max-h-[60dvh] content-start gap-2 overflow-y-auto lg:max-h-none lg:min-h-0">
-					{found.map((recipe) => (
-						<RecipeCard
-							key={recipe.id}
-							recipe={recipe}
-							picked={pickedId === recipe.id}
-							onAdd={() => onAdd(recipe)}
-						/>
-					))}
-				</ul>
-			) : (
+			{recipes.length === 0 && (
+				<div className="rounded-card bg-card px-4 py-8 text-center">
+					<p className="font-medium">No recipes yet</p>
+					<p className="text-sm text-text-muted">
+						Press “Add a recipe” to make your first one.
+					</p>
+				</div>
+			)}
+
+			{recipes.length > 0 && found.length === 0 && (
 				<div className="rounded-card bg-card px-4 py-8 text-center">
 					<p className="font-medium">No recipes match</p>
 					<p className="mb-4 text-sm text-text-muted">
@@ -145,6 +147,21 @@ export function RecipeList({
 					</p>
 					<Button onClick={clearFilters}>Clear filters</Button>
 				</div>
+			)}
+
+			{found.length > 0 && (
+				<ul className="grid max-h-[60dvh] content-start gap-2 overflow-y-auto lg:max-h-none lg:min-h-0">
+					{found.map((recipe) => (
+						<RecipeCard
+							key={recipe.id}
+							recipe={recipe}
+							picked={pickedId === recipe.id}
+							onAdd={() => onAdd(recipe)}
+							onDragStart={() => onDragStart(recipe)}
+							onDragEnd={onDragEnd}
+						/>
+					))}
+				</ul>
 			)}
 		</section>
 	);

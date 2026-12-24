@@ -1,6 +1,5 @@
-import { MealPlanner } from "@/components/meal-planner";
-import recipes from "@/data/recipes.json";
+import { RecipeLoader } from "@/components/recipe-loader";
 
 export default function Page() {
-	return <MealPlanner recipes={recipes} />;
+	return <RecipeLoader />;
 }
