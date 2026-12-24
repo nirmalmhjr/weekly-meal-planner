@@ -1,10 +1,5 @@
-import Image from "next/image";
+import { RecipeLoader } from "@/components/recipes/recipe-loader";
 
-export default function Home() {
-  return (
-    <div> Weekly meal planner
-
-    </div>
-
-      )
+export default function Page() {
+	return <RecipeLoader />;
 }

@@ -1,53 +1,59 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+	body {
+		margin: 0;
+		background: var(--color-background);
+		color: var(--color-text);
+		font-family: var(--font-sans);
+		font-size: var(--text-md);
+		line-height: 1.4;
+	}
 
-body {
-    margin:0;
-    background: var(--color-background);
-    color: var(--color-text);
-    font-family: var(--font);
-    font-size: var(--text-md);
-    line-height: 1.4;
-}
+	h1,
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
 
-h1,h2,h3, p {
-    margin:0;
-}
+	h1,
+	h2,
+	h3 {
+		font-weight: var(--weight-medium);
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+	}
 
-h1,h2,h3 {
-font-weight: var(--weight-medium);
-letter-spacing: -0.02em;
-line-height: 1.2;
-}
+	h1 {
+		font-size: clamp(1.5rem, 6vw, var(--text-xl)); /* smaller on phones */
+	}
 
-h1{
-    font-size: var(--text-xl)
-}
+	h2 {
+		font-size: var(--text-lg);
+	}
 
-h2 {
-    font-size: var(--text-lg)
-}
+	button,
+	input,
+	select {
+		font: inherit;
+		color: inherit;
+	}
 
-button, input, select {
-    font: inherit;
-    color: inherit;
-}
+	button {
+		cursor: pointer;
+	}
 
-button {
-    cursor: pointer;
-}
+	/*  for keyboard users, not on every mouse click */
+	:focus-visible {
+		outline: 3px solid var(--color-text);
+		outline-offset: 2px;
+	}
 
-/*  for keyboard users, not on every mouse click */
-:focus-visible {
-    outline: 3px solid var(--color-focus)
-}
-
-@media (prefers-reduces-motion: reduce){
-    * {
-        animation: none !important;
-        transition: none !important;
-    }
+	@media (prefers-reduced-motion: reduce) {
+		* {
+			/* biome-ignore lint/complexity/noImportantStyles: must override all motion */
+			animation: none !important;
+			/* biome-ignore lint/complexity/noImportantStyles: must override all motion */
+			transition: none !important;
+		}
+	}
 }
