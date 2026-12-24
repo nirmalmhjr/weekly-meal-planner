@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LoadingScreen } from "@/components/loading-screen";
-import { MealPlanner } from "@/components/meal-planner";
-import { Button } from "@/components/shared/Button";
+import { MealPlanner } from "@/components/planner/meal-planner";
+import { Button } from "@/components/shared/button";
+import { LoadingScreen } from "@/components/shared/loading-screen";
 import { getRecipes } from "@/lib/get-recipes";
 import type { Recipe } from "@/types/recipe";
 

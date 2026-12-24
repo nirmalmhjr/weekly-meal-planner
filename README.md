@@ -39,14 +39,14 @@ Then open http://localhost:3000.
 - **Dragging is never the only way.** Dropping, tapping and pressing Enter all run the same function.
 - **Undo instead of "Are you sure?" messages.** Planning is quicker when a mistake is easy to reverse.
 - **A meal is never lost by accident.** Moving a meal onto another one swaps them. Adding a recipe to a full slot replaces the old one, and Undo brings it back.
-- **Each colour has a job.** Black is for the main action, green shows what is selected, and peach holds the selected meal and the shopping list.
+- **Each colour has a job.** Yellow is for the main action, green shows the selected meal, and peach holds the selected meal's details and the shopping list.
 
 ## How the code is organised
 
 | Folder | What is in it |
 |---|---|
 | `src/app` | The pages and the recipes API |
-| `src/components` | One component in each file, with the reusable ones in `shared` |
+| `src/components` | One component in each file, grouped into `planner`, `recipes`, `shopping` and `shared` |
 | `src/hooks` | `useSavedState`, which works like `useState` and also saves to the browser |
 | `src/lib` | Plain functions for filtering, the plan, the form and the shopping list |
 | `src/data` | The recipes and the photo credits |

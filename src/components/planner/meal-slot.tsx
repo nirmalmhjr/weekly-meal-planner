@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 import { useState } from "react";
+import { RecipePhoto } from "@/components/recipes/recipe-photo";
 import type { Recipe } from "@/types/recipe";
-import { RecipePhoto } from "./recipe-photo";
 
 const slotStyles = cva(
 	"flex min-h-20 w-full min-w-0 items-center gap-2 rounded-card border p-2 text-left text-sm",

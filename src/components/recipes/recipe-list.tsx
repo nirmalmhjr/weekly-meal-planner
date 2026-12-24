@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import RecipeCard from "@/components/recipes/recipe-card";
+import { Button } from "@/components/shared/button";
+import { Pill } from "@/components/shared/pill";
 import { dietOptions } from "@/lib/diet";
 import { findRecipes, type SortBy } from "@/lib/find-recipes";
 import type { Recipe } from "@/types/recipe";
-import RecipeCard from "./recipe-card";
-import { Button } from "./shared/Button";
-import { Pill } from "./shared/Pill";
 
 const cookingTimeOptions = [
 	{ value: "", label: "Any time" },

@@ -1,4 +1,4 @@
-import { RecipeLoader } from "@/components/recipe-loader";
+import { RecipeLoader } from "@/components/recipes/recipe-loader";
 
 export default function Page() {
 	return <RecipeLoader />;

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { DayPicker } from "@/components/day-picker";
-import { MealSlot } from "@/components/meal-slot";
+import { DayPicker } from "@/components/planner/day-picker";
+import { MealSlot } from "@/components/planner/meal-slot";
 import { days, meals } from "@/lib/plan";
 import type { Recipe } from "@/types/recipe";
 

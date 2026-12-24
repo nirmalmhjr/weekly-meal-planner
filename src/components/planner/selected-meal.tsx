@@ -1,5 +1,5 @@
-import { RecipePhoto } from "@/components/recipe-photo";
-import { Button } from "@/components/shared/Button";
+import { RecipePhoto } from "@/components/recipes/recipe-photo";
+import { Button } from "@/components/shared/button";
 import { formatTime } from "@/lib/format-time";
 import type { Recipe } from "@/types/recipe";
 

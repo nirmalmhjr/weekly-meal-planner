@@ -1,5 +1,5 @@
-import { Button } from "@/components/shared/Button";
-import { fieldStyles } from "@/components/shared/TextField";
+import { Button } from "@/components/shared/button";
+import { fieldStyles } from "@/components/shared/text-field";
 import { type IngredientRow, units } from "@/lib/recipe-form";
 import { categories } from "@/lib/shopping-list";
 

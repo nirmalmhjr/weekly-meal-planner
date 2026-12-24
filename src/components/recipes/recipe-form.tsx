@@ -1,8 +1,8 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { IngredientFields } from "@/components/ingredient-fields";
-import { Button } from "@/components/shared/Button";
-import { Pill } from "@/components/shared/Pill";
-import { TextField } from "@/components/shared/TextField";
+import { IngredientFields } from "@/components/recipes/ingredient-fields";
+import { Button } from "@/components/shared/button";
+import { Pill } from "@/components/shared/pill";
+import { TextField } from "@/components/shared/text-field";
 import { dietOptions } from "@/lib/diet";
 import { meals } from "@/lib/plan";
 import {
