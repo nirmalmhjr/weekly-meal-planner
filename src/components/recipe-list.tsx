@@ -1,18 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { dietOptions } from "@/lib/diet";
 import { findRecipes, type SortBy } from "@/lib/find-recipes";
 import type { Recipe } from "@/types/recipe";
 import RecipeCard from "./receipe-card";
 import { Button } from "./shared/Button";
 import { Pill } from "./shared/PIlls";
-
-const dietOptions = [
-	{ value: "vegetarian", label: "Vegetarian" },
-	{ value: "vegan", label: "Vegan" },
-	{ value: "gluten-free", label: "Gluten-free" },
-	{ value: "dairy-free", label: "Dairy-free" },
-];
 
 const cookingTimeOptions = [
 	{ value: "", label: "Any time" },

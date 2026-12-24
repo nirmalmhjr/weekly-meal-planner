@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { MealSlot } from "@/components/meal-slot";
+import { RecipeForm } from "@/components/recipe-form";
 import { RecipeList } from "@/components/recipe-list";
 import { SelectedMeal } from "@/components/selected-meal";
 import { Button } from "@/components/shared/Button";
-import { clearSlot, days, meals, type Plan, placeRecipe } from "@/lib/plan";
+import { ShoppingList } from "@/components/shopping-list";
+import { WeekGrid } from "@/components/week-grid";
+import { clearSlot, type Plan, placeRecipe } from "@/lib/plan";
 import type { Recipe } from "@/types/recipe";
 
 // The recipe waiting to be put in a slot. When moving, `from` is its old slot.
@@ -23,9 +25,13 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 	const [slotToFill, setSlotToFill] = useState<string | null>(null);
 	const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
 	const [message, setMessage] = useState("");
+	const [myRecipes, setMyRecipes] = useState<Recipe[]>([]);
+	const [formOpen, setFormOpen] = useState(false);
+
+	const allRecipes = [...myRecipes, ...recipes];
 
 	function recipeIn(slot: string) {
-		return recipes.find((recipe) => recipe.id === plan[slot]);
+		return allRecipes.find((recipe) => recipe.id === plan[slot]);
 	}
 
 	const selectedRecipe = selectedSlot ? recipeIn(selectedSlot) : undefined;
@@ -33,6 +39,9 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 		? picked.from
 		: (slotToFill ?? (selectedRecipe ? selectedSlot : null));
 	const plannedCount = Object.keys(plan).length;
+	const plannedRecipes = Object.keys(plan).flatMap(
+		(slot) => recipeIn(slot) ?? [],
+	);
 
 	function cancel() {
 		setPicked(null);
@@ -94,6 +103,15 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 		goTo("week-heading");
 	}
 
+	// The new recipe is picked straight away, so you can choose a meal for it
+	function saveRecipe(recipe: Recipe) {
+		setMyRecipes([recipe, ...myRecipes]);
+		setMessage(`${recipe.title} saved`);
+		setSlotToFill(null);
+		setPicked({ recipe, from: null });
+		goTo("week-heading");
+	}
+
 	let heading = "Your week";
 	let hint = message || `${plannedCount} of 21 meals planned`;
 	if (picked) {
@@ -113,13 +131,13 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 					>
 						Undo
 					</Button>
-					<Button>Add a recipe</Button>
+					<Button onClick={() => setFormOpen(true)}>Add a recipe</Button>
 				</div>
 			</header>
 
 			<div className="grid gap-6 lg:grid-cols-[290px_1fr] xl:grid-cols-[290px_1fr_290px]">
 				<RecipeList
-					recipes={recipes}
+					recipes={allRecipes}
 					slotToFill={slotToFill}
 					pickedId={picked && !picked.from ? picked.recipe.id : null}
 					onAdd={addRecipe}
@@ -140,38 +158,12 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 						)}
 					</div>
 
-					<div className="grid gap-4 sm:gap-2">
-						{days.map((day) => (
-							<div
-								key={day}
-								className="grid items-center gap-2 sm:grid-cols-[40px_1fr]"
-							>
-								<h3>
-									<abbr title={day} className="no-underline">
-										{day.slice(0, 3)}
-									</abbr>
-								</h3>
-								<div className="grid gap-2 sm:grid-cols-3">
-									{meals.map((meal) => {
-										const slot = `${day} ${meal}`;
-										return (
-											<MealSlot
-												key={slot}
-												slot={slot}
-												meal={meal}
-												recipe={recipeIn(slot)}
-												active={slot === activeSlot}
-												choosing={
-													picked ? (picked.from ? "move" : "add") : null
-												}
-												onClick={() => clickSlot(slot)}
-											/>
-										);
-									})}
-								</div>
-							</div>
-						))}
-					</div>
+					<WeekGrid
+						recipeIn={recipeIn}
+						activeSlot={activeSlot}
+						choosing={picked ? (picked.from ? "move" : "add") : null}
+						onSlotClick={clickSlot}
+					/>
 				</section>
 
 				<section
@@ -186,9 +178,17 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 							onRemove={() => removeSelected(selectedSlot, selectedRecipe)}
 						/>
 					)}
-					<h2>Shopping list</h2>
+					<ShoppingList recipes={plannedRecipes} />
 				</section>
 			</div>
+
+			{formOpen && (
+				<RecipeForm
+					usedTitles={allRecipes.map((recipe) => recipe.title)}
+					onSave={saveRecipe}
+					onClose={() => setFormOpen(false)}
+				/>
+			)}
 		</main>
 	);
 }
