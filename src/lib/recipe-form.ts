@@ -71,8 +71,6 @@ export function validate(form: FormValues, usedTitles: string[]) {
 
 	if (form.mealTypes.length === 0) errors.mealTypes = "Pick at least one meal.";
 
-	if (form.diet.length === 0) errors.diet = "Pick at least one diet.";
-
 	for (const row of form.rows) {
 		if (!row.name.trim()) errors[`name-${row.id}`] = "Name this ingredient.";
 		if (!(Number(row.quantity) > 0))

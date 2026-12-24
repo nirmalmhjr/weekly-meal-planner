@@ -9,9 +9,9 @@ const slotStyles = cva(
 		variants: {
 			look: {
 				empty: "border-dashed border-border-input",
-				full: "border-solid bg-card",
+				full: "border-transparent bg-card",
 				choosing: "border-secondary-line bg-card",
-				active: "border-secondary-lne bg-secondary",
+				active: "border-secondary-line bg-secondary",
 			},
 		},
 	},
@@ -83,13 +83,15 @@ export function MealSlot({
 					<RecipePhoto recipe={recipe} />
 					<span className="min-w-0">
 						<span className="block text-text-muted first-letter:uppercase">
+							{action || meal}
+						</span>
+						<span className="line-clamp-2 font-medium" title={recipe.title}>
 							{recipe.title}
 						</span>
 					</span>
 				</>
 			) : (
 				<span className="w-full text-center">
-					{" "}
 					{choosing ? "Put here" : `Add ${meal}`}
 				</span>
 			)}

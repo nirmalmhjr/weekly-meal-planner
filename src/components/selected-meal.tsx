@@ -17,7 +17,7 @@ export function SelectedMeal({
 	onRemove,
 }: SelectedMealProps) {
 	return (
-		<div className="mb-5">
+		<div className="lg:mb-5">
 			<div className="mb-4 flex items-center justify-between gap-3">
 				<div className="min-w-0">
 					<p className="text-sm text-on-accent">{slot}</p>

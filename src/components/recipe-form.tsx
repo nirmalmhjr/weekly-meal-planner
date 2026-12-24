@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { IngredientFields } from "@/components/ingredient-fields";
 import { Button } from "@/components/shared/Button";
-import { Pill } from "@/components/shared/PIlls";
+import { Pill } from "@/components/shared/Pill";
 import { TextField } from "@/components/shared/TextField";
 import { dietOptions } from "@/lib/diet";
 import { meals } from "@/lib/plan";
@@ -92,7 +92,6 @@ export function RecipeForm({ usedTitles, onSave, onClose }: RecipeFormProps) {
 					<TextField
 						id="time"
 						label="Minutes to cook"
-						placeholder="Optional"
 						inputMode="numeric"
 						value={form.time}
 						error={errors.time}
@@ -133,12 +132,8 @@ export function RecipeForm({ usedTitles, onSave, onClose }: RecipeFormProps) {
 					)}
 				</fieldset>
 
-				<fieldset
-					id="diet"
-					tabIndex={-1}
-					aria-describedby={errors.diet ? "diet-error" : undefined}
-				>
-					<legend className="mb-1 text-sm font-medium">Diet</legend>
+				<fieldset>
+					<legend className="mb-1 text-sm font-medium">Diet (optional)</legend>
 					<div className="flex flex-wrap gap-2">
 						{dietOptions.map((diet) => (
 							<Pill
@@ -151,11 +146,6 @@ export function RecipeForm({ usedTitles, onSave, onClose }: RecipeFormProps) {
 							/>
 						))}
 					</div>
-					{errors.diet && (
-						<p id="diet-error" className="mt-1 text-sm text-error">
-							{errors.diet}
-						</p>
-					)}
 				</fieldset>
 
 				<fieldset>

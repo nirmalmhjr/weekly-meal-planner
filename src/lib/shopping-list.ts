@@ -31,7 +31,6 @@ export function buildShoppingList(recipes: Recipe[]): ShoppingItem[] {
 	>();
 
 	for (const ingredient of recipes.flatMap((recipe) => recipe.ingredients)) {
-		console.log(ingredient);
 		const key = ingredient.name.trim().toLowerCase();
 		const item = items.get(key) ?? {
 			name: ingredient.name.trim(),

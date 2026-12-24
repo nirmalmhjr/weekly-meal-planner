@@ -4,9 +4,9 @@ import { useState } from "react";
 import { dietOptions } from "@/lib/diet";
 import { findRecipes, type SortBy } from "@/lib/find-recipes";
 import type { Recipe } from "@/types/recipe";
-import RecipeCard from "./receipe-card";
+import RecipeCard from "./recipe-card";
 import { Button } from "./shared/Button";
-import { Pill } from "./shared/PIlls";
+import { Pill } from "./shared/Pill";
 
 const cookingTimeOptions = [
 	{ value: "", label: "Any time" },
@@ -31,6 +31,7 @@ interface RecipeListProps {
 	onAdd: (recipe: Recipe) => void;
 	onDragStart: (recipe: Recipe) => void;
 	onDragEnd: () => void;
+	onCancel: () => void;
 }
 
 export function RecipeList({
@@ -40,6 +41,7 @@ export function RecipeList({
 	onAdd,
 	onDragStart,
 	onDragEnd,
+	onCancel,
 }: RecipeListProps) {
 	const [query, setQuery] = useState<string>("");
 	const [diets, setDiets] = useState<string[]>([]);
@@ -75,10 +77,22 @@ export function RecipeList({
 			aria-label="Recipes"
 			className="flex flex-col gap-3 lg:sticky lg:top-7 lg:max-h-[calc(100dvh-3.5rem)] lg:self-start"
 		>
-			<h2>{slotToFill ? `Choose for ${slotToFill}` : "Recipes "}</h2>
+			<h2 id="recipes-heading" tabIndex={-1}>
+				{slotToFill ? `Choose for ${slotToFill}` : "Recipes"}
+			</h2>
 			<p className="text-sm text-text-muted" role="status" aria-live="polite">
 				{found.length} {found.length === 1 ? "recipe" : "recipes"} found
 			</p>
+
+			{slotToFill && (
+				<Button
+					variant="secondary"
+					className="ml-auto lg:hidden"
+					onClick={onCancel}
+				>
+					Cancel
+				</Button>
+			)}
 
 			<input
 				type="search"
@@ -150,7 +164,7 @@ export function RecipeList({
 			)}
 
 			{found.length > 0 && (
-				<ul className="grid max-h-[60dvh] content-start gap-2 overflow-y-auto lg:max-h-none lg:min-h-0">
+				<ul className="grid content-start gap-2 lg:min-h-0 lg:overflow-y-auto">
 					{found.map((recipe) => (
 						<RecipeCard
 							key={recipe.id}

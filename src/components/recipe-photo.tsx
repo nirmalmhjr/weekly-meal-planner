@@ -9,7 +9,7 @@ interface RecipePhotoProps {
 
 export function RecipePhoto({ recipe, large }: RecipePhotoProps) {
 	const size = large
-		? "zie-32 rounded-pill border-6 border-card"
+		? "size-32 rounded-pill border-6 border-card"
 		: "size-13 rounded-photo";
 	const hasPhoto = recipe.id in credits;
 

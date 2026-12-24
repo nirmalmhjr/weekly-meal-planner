@@ -1,11 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { RecipeForm } from "@/components/recipe-form";
 import { RecipeList } from "@/components/recipe-list";
 import { SelectedMeal } from "@/components/selected-meal";
 import { Button } from "@/components/shared/Button";
 import { ShoppingList } from "@/components/shopping-list";
+import { type Tab, TabBar } from "@/components/tab-bar";
 import { WeekGrid } from "@/components/week-grid";
 import { useSavedState } from "@/hooks/use-saved-state";
 import { clearSlot, type Plan, placeRecipe } from "@/lib/plan";
@@ -13,11 +16,6 @@ import type { Recipe } from "@/types/recipe";
 
 // The recipe waiting to be put in a slot. When moving, `from` is its old slot.
 type Picked = { recipe: Recipe; from: string | null };
-
-// Takes keyboard and phone users to the part of the page they need next
-function goTo(id: string) {
-	document.getElementById(id)?.focus();
-}
 
 export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 	const [plan, setPlan] = useSavedState<Plan>("plan", {});
@@ -28,6 +26,7 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 	const [message, setMessage] = useState("");
 	const [myRecipes, setMyRecipes] = useSavedState<Recipe[]>("my-recipes", []);
 	const [formOpen, setFormOpen] = useState(false);
+	const [tab, setTab] = useState<Tab>("plan");
 
 	const allRecipes = [...myRecipes, ...recipes];
 
@@ -43,6 +42,22 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 	const plannedRecipes = Object.keys(plan).flatMap(
 		(slot) => recipeIn(slot) ?? [],
 	);
+
+	// Phones and tablets show one tab at a time. Desktops show everything.
+	function showOn(name: Tab) {
+		return tab === name ? "contents" : "hidden lg:contents";
+	}
+
+	// Opens a tab and moves keyboard focus to its heading
+	function goTo(name: "plan" | "recipes") {
+		flushSync(() => setTab(name)); // show the tab first, because hidden things can't take focus
+		document.getElementById(`${name}-heading`)?.focus();
+	}
+
+	function changeTab(name: Tab) {
+		setTab(name);
+		window.scrollTo(0, 0);
+	}
 
 	function cancel() {
 		setPicked(null);
@@ -77,7 +92,7 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 	function addRecipe(recipe: Recipe) {
 		if (slotToFill) putInSlot({ recipe, from: null }, slotToFill);
 		else setPicked({ recipe, from: null });
-		goTo("week-heading");
+		goTo("plan");
 	}
 
 	function clickSlot(slot: string) {
@@ -89,19 +104,19 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 			setSlotToFill(null);
 		} else {
 			setSlotToFill(slot);
-			goTo("recipes-heading");
+			goTo("recipes");
 		}
 	}
 
 	function moveSelected(slot: string, recipe: Recipe) {
 		setPicked({ recipe, from: slot });
 		setSlotToFill(null);
-		goTo("week-heading");
+		goTo("plan");
 	}
 
 	function removeSelected(slot: string, recipe: Recipe) {
 		changePlan(clearSlot(plan, slot), `${recipe.title} removed from ${slot}`);
-		goTo("week-heading");
+		goTo("plan");
 	}
 
 	// The new recipe is picked straight away, so you can choose a meal for it
@@ -110,7 +125,7 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 		setMessage(`${recipe.title} saved`);
 		setSlotToFill(null);
 		setPicked({ recipe, from: null });
-		goTo("week-heading");
+		goTo("plan");
 	}
 
 	// Dragging picks the recipe, the same as pressing + or Move
@@ -127,7 +142,7 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 	}
 
 	return (
-		<main className="mx-auto w-full max-w-7xl p-4 lg:p-7">
+		<main className="mx-auto w-full max-w-7xl p-4 pb-24 lg:p-7">
 			<header className="mb-6 flex flex-wrap items-center justify-between gap-3">
 				<h1>Plan your meals this week</h1>
 				<div className="flex gap-2">
@@ -143,56 +158,71 @@ export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
 			</header>
 
 			<div className="grid gap-6 lg:grid-cols-[290px_1fr] xl:grid-cols-[290px_1fr_290px]">
-				<RecipeList
-					recipes={allRecipes}
-					slotToFill={slotToFill}
-					pickedId={picked && !picked.from ? picked.recipe.id : null}
-					onAdd={addRecipe}
-					onDragStart={(recipe) => setPicked({ recipe, from: null })}
-					onDragEnd={cancel}
-				/>
-
-				<section aria-labelledby="week-heading" className="min-w-0">
-					<div className="mb-3 flex min-h-11 flex-wrap items-center gap-x-3">
-						<h2 id="week-heading" tabIndex={-1}>
-							{heading}
-						</h2>
-						<p role="status" className="flex-1 text-sm text-text-muted">
-							{hint}
-						</p>
-						{(picked || slotToFill) && (
-							<Button variant="secondary" onClick={cancel}>
-								Cancel
-							</Button>
-						)}
-					</div>
-
-					<WeekGrid
-						recipeIn={recipeIn}
-						activeSlot={activeSlot}
-						choosing={picked ? (picked.from ? "move" : "add") : null}
-						onSlotClick={clickSlot}
-						onDragStart={dragSlot}
+				<div className={showOn("recipes")}>
+					<RecipeList
+						recipes={allRecipes}
+						slotToFill={slotToFill}
+						pickedId={picked && !picked.from ? picked.recipe.id : null}
+						onAdd={addRecipe}
+						onDragStart={(recipe) => setPicked({ recipe, from: null })}
 						onDragEnd={cancel}
+						onCancel={cancel}
 					/>
-				</section>
+				</div>
+				<div className={showOn("plan")}>
+					<section aria-labelledby="plan-heading" className="min-w-0">
+						<div className="mb-3 flex min-h-11 flex-wrap items-center gap-x-3">
+							<h2 id="plan-heading" tabIndex={-1}>
+								{heading}
+							</h2>
+							<p role="status" className="flex-1 text-sm text-text-muted">
+								{hint}
+							</p>
+							{(picked || slotToFill) && (
+								<Button variant="secondary" onClick={cancel}>
+									Cancel
+								</Button>
+							)}
+						</div>
 
-				<section
-					aria-label="Selected meal and shopping list"
-					className="self-start rounded-panel bg-accent p-5 lg:col-span-2 xl:col-span-1"
-				>
-					{selectedSlot && selectedRecipe && (
-						<SelectedMeal
-							slot={selectedSlot}
-							recipe={selectedRecipe}
-							onMove={() => moveSelected(selectedSlot, selectedRecipe)}
-							onRemove={() => removeSelected(selectedSlot, selectedRecipe)}
+						<WeekGrid
+							recipeIn={recipeIn}
+							activeSlot={activeSlot}
+							choosing={picked ? (picked.from ? "move" : "add") : null}
+							onSlotClick={clickSlot}
+							onDragStart={dragSlot}
+							onDragEnd={cancel}
 						/>
+					</section>
+				</div>
+
+				<div
+					className={showOn(
+						selectedRecipe && tab === "plan" ? "plan" : "shopping",
 					)}
-					<ShoppingList recipes={plannedRecipes} />
-				</section>
+				>
+					<section
+						aria-label="Selected meal and shopping list"
+						className="self-start rounded-panel bg-accent p-5 lg:col-span-2 xl:col-span-1"
+					>
+						<div className={showOn("plan")}>
+							{selectedSlot && selectedRecipe && (
+								<SelectedMeal
+									slot={selectedSlot}
+									recipe={selectedRecipe}
+									onMove={() => moveSelected(selectedSlot, selectedRecipe)}
+									onRemove={() => removeSelected(selectedSlot, selectedRecipe)}
+								/>
+							)}
+						</div>
+						<div className={showOn("shopping")}>
+							<ShoppingList recipes={plannedRecipes} />
+						</div>
+					</section>
+				</div>
 			</div>
 
+			<TabBar current={tab} onChange={changeTab} />
 			{formOpen && (
 				<RecipeForm
 					usedTitles={allRecipes.map((recipe) => recipe.title)}

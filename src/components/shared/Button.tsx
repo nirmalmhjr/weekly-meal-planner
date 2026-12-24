@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 
 const buttonStyles = cva(
-	"min-h-11 rounded-pill px-6 font-medium disabled: cursor-not-allowed disabled:opacity-60",
+	"min-h-11 rounded-pill font-medium disabled:cursor-not-allowed disabled:opacity-60",
 	{
 		variants: {
 			variant: {
@@ -12,6 +12,7 @@ const buttonStyles = cva(
 			},
 			size: {
 				normal: "px-6",
+				compact: "px-2",
 				icon: "w-11 shrink-0 text-lg",
 			},
 		},

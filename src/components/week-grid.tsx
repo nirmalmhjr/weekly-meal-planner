@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { DayPicker } from "@/components/day-picker";
 import { MealSlot } from "@/components/meal-slot";
 import { days, meals } from "@/lib/plan";
 import type { Recipe } from "@/types/recipe";
@@ -19,14 +21,21 @@ export function WeekGrid({
 	onDragStart,
 	onDragEnd,
 }: WeekGridProps) {
+	// Phones show one day at a time
+	const [phoneDay, setPhoneDay] = useState(days[0]);
+
+	function countOn(day: string) {
+		return meals.filter((meal) => recipeIn(`${day} ${meal}`)).length;
+	}
 	return (
 		<div className="grid gap-4 sm:gap-2">
+			<DayPicker current={phoneDay} countOn={countOn} onPick={setPhoneDay} />
 			{days.map((day) => (
 				<div
 					key={day}
-					className="grid items-center gap-2 sm:grid-cols-[40px_1fr]"
+					className={`items-center gap-2 sm:grid sm:grid-cols-[40px_1fr] ${day === phoneDay ? "grid" : "hidden"}`}
 				>
-					<h3>
+					<h3 className="max-sm:sr-only">
 						<abbr title={day} className="no-underline">
 							{day.slice(0, 3)}
 						</abbr>

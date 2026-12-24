@@ -20,7 +20,7 @@ export default function RecipeCard({
 }: RecipeCardProps) {
 	return (
 		<li
-			className={`flex items-center gap-3 rounded-card  p-2 ${picked ? "bg-primary" : "bg-card"}`}
+			className={`flex items-center gap-3 rounded-card p-2 ${picked ? "bg-secondary" : "bg-card"}`}
 			draggable
 			onDragStart={(e) => {
 				e.dataTransfer.setData("text/plain", recipe.title);
