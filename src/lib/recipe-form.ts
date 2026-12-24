@@ -63,24 +63,21 @@ export function validate(form: FormValues, usedTitles: string[]) {
 	else if (usedTitles.some((used) => used.toLowerCase() === title))
 		errors.title = "You already have a recipe with this name.";
 
-	if (form.time.trim() && !isWholeNumber(form.time))
-		errors.time = "Use whole minutes, like 25.";
+	if (!isWholeNumber(form.time) || Number(form.time) === 0)
+		errors.time = "Enter the minutes to cook, like 25.";
 
 	if (!isWholeNumber(form.servings) || Number(form.servings) === 0)
 		errors.servings = "Use a whole number, like 2.";
 
-	for (const row of form.rows) {
-		const quantity = row.quantity.trim();
-		if (quantity && !row.name.trim())
-			errors[`name-${row.id}`] = "Name this ingredient.";
-		else if (quantity && !(Number(quantity) > 0))
-			errors[`amount-${row.id}`] =
-				"Use a number above 0, or leave it blank for “to taste”.";
-	}
+	if (form.mealTypes.length === 0) errors.mealTypes = "Pick at least one meal.";
 
-	const hasIngredient = form.rows.some((row) => row.name.trim());
-	if (!hasIngredient)
-		errors[`name-${form.rows[0].id}`] = "Add at least one ingredient.";
+	if (form.diet.length === 0) errors.diet = "Pick at least one diet.";
+
+	for (const row of form.rows) {
+		if (!row.name.trim()) errors[`name-${row.id}`] = "Name this ingredient.";
+		if (!(Number(row.quantity) > 0))
+			errors[`amount-${row.id}`] = "Enter an amount above 0.";
+	}
 
 	return errors;
 }

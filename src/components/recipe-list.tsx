@@ -67,7 +67,10 @@ export function RecipeList({
 		setSortBy("name");
 	}
 	return (
-		<section aria-label="Recipes" className="grid content-start gap-3">
+		<section
+			aria-label="Recipes"
+			className="flex flex-col gap-3 lg:sticky lg:top-7 lg:max-h-[calc(100dvh-3.5rem)] lg:self-start"
+		>
 			<h2>{slotToFill ? `Choose for ${slotToFill}` : "Recipes "}</h2>
 			<p className="text-sm text-text-muted" role="status" aria-live="polite">
 				{found.length} {found.length === 1 ? "recipe" : "recipes"} found
@@ -124,7 +127,7 @@ export function RecipeList({
 			</div>
 
 			{found.length > 0 ? (
-				<ul className="grid gap-2">
+				<ul className="grid max-h-[60dvh] content-start gap-2 overflow-y-auto lg:max-h-none lg:min-h-0">
 					{found.map((recipe) => (
 						<RecipeCard
 							key={recipe.id}

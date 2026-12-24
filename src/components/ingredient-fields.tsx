@@ -48,6 +48,7 @@ export function IngredientFields({
 					value={row.quantity}
 					onChange={(event) => onChange({ quantity: event.target.value })}
 					className={fieldStyles}
+					required
 				/>
 				<select
 					aria-label={`Ingredient ${number} unit`}

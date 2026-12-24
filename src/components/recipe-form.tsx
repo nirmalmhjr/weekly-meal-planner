@@ -108,10 +108,12 @@ export function RecipeForm({ usedTitles, onSave, onClose }: RecipeFormProps) {
 					/>
 				</div>
 
-				<fieldset>
-					<legend className="mb-1 text-sm font-medium">
-						Good for (leave empty for any meal)
-					</legend>
+				<fieldset
+					id="mealTypes"
+					tabIndex={-1}
+					aria-describedby={errors.mealTypes ? "mealTypes-error" : undefined}
+				>
+					<legend className="mb-1 text-sm font-medium">Good for</legend>
 					<div className="flex flex-wrap gap-2">
 						{meals.map((meal) => (
 							<Pill
@@ -124,9 +126,18 @@ export function RecipeForm({ usedTitles, onSave, onClose }: RecipeFormProps) {
 							/>
 						))}
 					</div>
+					{errors.mealTypes && (
+						<p id="mealTypes-error" className="mt-1 text-sm text-error">
+							{errors.mealTypes}
+						</p>
+					)}
 				</fieldset>
 
-				<fieldset>
+				<fieldset
+					id="diet"
+					tabIndex={-1}
+					aria-describedby={errors.diet ? "diet-error" : undefined}
+				>
 					<legend className="mb-1 text-sm font-medium">Diet</legend>
 					<div className="flex flex-wrap gap-2">
 						{dietOptions.map((diet) => (
@@ -140,6 +151,11 @@ export function RecipeForm({ usedTitles, onSave, onClose }: RecipeFormProps) {
 							/>
 						))}
 					</div>
+					{errors.diet && (
+						<p id="diet-error" className="mt-1 text-sm text-error">
+							{errors.diet}
+						</p>
+					)}
 				</fieldset>
 
 				<fieldset>
