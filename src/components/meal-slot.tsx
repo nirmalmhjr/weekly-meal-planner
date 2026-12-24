@@ -1,0 +1,74 @@
+import { cva } from "class-variance-authority";
+import type { Recipe } from "@/types/recipe";
+import { LetterTile } from "./letter-tile";
+
+const slotStyles = cva(
+	"flex min-h-20 w-full min-w-0 items-center gap-2 rounded-card border p-2 text-left text-sm",
+	{
+		variants: {
+			look: {
+				empty: "border-dashed border-border-input",
+				full: "border-solid bg-card",
+				choosing: "border-secondary-line bg-card",
+				active: "border-secondary-lne bg-secondary",
+			},
+		},
+	},
+);
+
+interface MealSlotProps {
+	slot: string;
+	meal: string;
+	recipe: Recipe | undefined;
+	active: boolean;
+	choosing: "add" | "move" | null;
+	onClick: () => void;
+}
+
+export function MealSlot({
+	slot,
+	meal,
+	recipe,
+	active,
+	choosing,
+	onClick,
+}: MealSlotProps) {
+	const look = active
+		? "active"
+		: choosing
+			? "choosing"
+			: recipe
+				? "full"
+				: "empty";
+
+	//what a click does to a full slot while choosing
+	let action = "";
+	if (choosing && !active)
+		action = choosing === "move" ? "Swap with" : "Replace";
+
+	return (
+		<button
+			className={slotStyles({ look })}
+			onClick={onClick}
+			type="button"
+			aria-pressed={active}
+			aria-label={`${slot}, ${recipe ? `${action} ${recipe.title}` : "empty"}`}
+		>
+			{recipe ? (
+				<>
+					<LetterTile title={recipe.title} />
+					<span className="min-w-0">
+						<span className="block text-text-muted first-letter:uppercase">
+							{recipe.title}
+						</span>
+					</span>
+				</>
+			) : (
+				<span className="w-full text-center">
+					{" "}
+					{choosing ? "Put here" : `Add ${meal}`}
+				</span>
+			)}
+		</button>
+	);
+}

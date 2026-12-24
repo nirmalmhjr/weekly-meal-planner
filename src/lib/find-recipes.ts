@@ -7,6 +7,7 @@ interface filters {
 	diets: string[];
 	maxTime: number | null;
 	sortBy: SortBy;
+	mealType: string | null;
 }
 
 export function findRecipes(recipes: Recipe[], filters: filters) {
@@ -17,13 +18,15 @@ export function findRecipes(recipes: Recipe[], filters: filters) {
 		const dietMatches = filters.diets.every((diet) =>
 			recipe.diet.includes(diet),
 		);
+		const mealMatches =
+			filters.mealType === null || recipe.mealTypes.includes(filters.mealType);
 
 		const timeMatches =
 			filters.maxTime === null ||
 			(recipe.cookingTimeMinutes !== null &&
 				recipe.cookingTimeMinutes <= filters.maxTime);
 
-		return nameMatches && dietMatches && timeMatches;
+		return nameMatches && dietMatches && timeMatches && mealMatches;
 	});
 
 	const sorted = found.sort((a, b) => {

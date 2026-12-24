@@ -1,21 +1,21 @@
+import { formatTime } from "@/lib/format-time";
 import type { Recipe } from "@/types/recipe";
+import { LetterTile } from "./letter-tile";
+import { Button } from "./shared/Button";
 
-function formatTime(minutes: number | null) {
-	if (minutes === null) return "Time not listed";
-	if (minutes === 0) return "No Cooking";
-	return `${minutes} min`;
+interface RecipeCardProps {
+	recipe: Recipe;
+	picked: boolean;
+	onAdd: () => void;
 }
 
-export default function RecipeCard({ recipe }: { recipe: Recipe }) {
+export default function RecipeCard({ recipe, picked, onAdd }: RecipeCardProps) {
 	return (
-		<li className="flex items-center gap-3 rounded-card bg-card p-2">
-			<span
-				aria-hidden="true"
-				className="grid size-15 shrink-0 place-items-center rounded-photo bg-accent text-lg font-medium text-on-accent"
-			>
-				{recipe.title.charAt(0)}
-			</span>
-			<div>
+		<li
+			className={`flex items-center gap-3 rounded-card  p-2 ${picked ? "bg-primary" : "bg-card"}`}
+		>
+			<LetterTile title={recipe.title} />
+			<div className="min-w-0 flex-1">
 				<h3 className="line-clamp-2 font-medium" title={recipe.title}>
 					{recipe.title}
 				</h3>
@@ -23,6 +23,14 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
 					{formatTime(recipe.cookingTimeMinutes)}
 				</p>
 			</div>
+			<Button
+				size="icon"
+				variant="quiet"
+				aria-label={`Add ${recipe.title} to your week`}
+				onClick={onAdd}
+			>
+				+
+			</Button>
 		</li>
 	);
 }
