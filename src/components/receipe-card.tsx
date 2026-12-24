@@ -1,8 +1,7 @@
 import { formatTime } from "@/lib/format-time";
 import type { Recipe } from "@/types/recipe";
-import { LetterTile } from "./letter-tile";
-import { Button } from "./shared/Button";
 import { RecipePhoto } from "./recipe-photo";
+import { Button } from "./shared/Button";
 
 interface RecipeCardProps {
 	recipe: Recipe;

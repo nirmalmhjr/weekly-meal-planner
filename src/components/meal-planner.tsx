@@ -7,9 +7,9 @@ import { SelectedMeal } from "@/components/selected-meal";
 import { Button } from "@/components/shared/Button";
 import { ShoppingList } from "@/components/shopping-list";
 import { WeekGrid } from "@/components/week-grid";
+import { useSavedState } from "@/hooks/use-saved-state";
 import { clearSlot, type Plan, placeRecipe } from "@/lib/plan";
 import type { Recipe } from "@/types/recipe";
-import Link from "next/link";
 
 // The recipe waiting to be put in a slot. When moving, `from` is its old slot.
 type Picked = { recipe: Recipe; from: string | null };
@@ -20,13 +20,13 @@ function goTo(id: string) {
 }
 
 export function MealPlanner({ recipes }: { recipes: Recipe[] }) {
-	const [plan, setPlan] = useState<Plan>({});
+	const [plan, setPlan] = useSavedState<Plan>("plan", {});
 	const [pastPlans, setPastPlans] = useState<Plan[]>([]);
 	const [picked, setPicked] = useState<Picked | null>(null);
 	const [slotToFill, setSlotToFill] = useState<string | null>(null);
 	const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
 	const [message, setMessage] = useState("");
-	const [myRecipes, setMyRecipes] = useState<Recipe[]>([]);
+	const [myRecipes, setMyRecipes] = useSavedState<Recipe[]>("my-recipes", []);
 	const [formOpen, setFormOpen] = useState(false);
 
 	const allRecipes = [...myRecipes, ...recipes];

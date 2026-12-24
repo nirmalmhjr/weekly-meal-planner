@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useSavedState } from "@/hooks/use-saved-state";
 import {
 	buildShoppingList,
 	categories,
@@ -12,7 +12,7 @@ function keyOf(item: ShoppingItem) {
 }
 
 export function ShoppingList({ recipes }: { recipes: Recipe[] }) {
-	const [ticked, setTicked] = useState<string[]>([]);
+	const [ticked, setTicked] = useSavedState<string[]>("ticked-items", []);
 
 	const items = buildShoppingList(recipes);
 	const left = items.filter((item) => !ticked.includes(keyOf(item))).length;

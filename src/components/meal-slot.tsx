@@ -1,7 +1,6 @@
 import { cva } from "class-variance-authority";
 import { useState } from "react";
 import type { Recipe } from "@/types/recipe";
-import { LetterTile } from "./letter-tile";
 import { RecipePhoto } from "./recipe-photo";
 
 const slotStyles = cva(
