@@ -2,7 +2,7 @@
 
 A one-page app for planning breakfast, lunch and dinner for a week. It builds the shopping list from the plan.
 
-**Live site:** ADD YOUR LINK HERE
+**Live site:** https://weekly-meal-planner-one-delta.vercel.app
 
 ## Run it on your computer
 
